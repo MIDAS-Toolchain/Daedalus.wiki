@@ -11,6 +11,6 @@ TODO: LinkedLists, KinematicBody, QuadTree
 
 ### Functions
 - [dStrings-dArrays](functions-strings-to-arrays)
-- [Hashing Functions(functions-hashing)
+- [Hashing Functions](functions-hashing)
 
 TODO: dMatrixCreation, 
