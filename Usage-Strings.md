@@ -16,16 +16,7 @@
 
 ## Overview
 
-**`dString_t`** is a high-performance dynamic string builder for C that eliminates the pain of manual memory management while providing Python-like convenience functions.
-
-### Why Use `dString_t`?
-
-- ✅ **Automatic memory management** - grows as needed with doubling strategy
-- ✅ **Safe string operations** - prevents buffer overflows and dangling pointers
-- ✅ **Python-inspired API** - slice, join, split operations you already know
-- ✅ **Rich formatting** - printf-style, templates, progress bars, padding
-- ✅ **Self-append safe** - handles edge cases like `d_AppendToString(str, str->str, len)`
-- ✅ **Binary-safe** - supports embedded null bytes via length tracking
+**`dString_t`** is a dynamic string builder for C that eliminates the pain of manual memory management while providing Python-like convenience functions.
 
 ### Structure Definition
 
