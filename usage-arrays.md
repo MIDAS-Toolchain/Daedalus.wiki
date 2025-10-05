@@ -16,16 +16,7 @@
 
 ## Overview
 
-**`dArray_t`** is a type-safe dynamic array implementation that automatically grows as needed, providing C++ `std::vector`-like functionality with a clean C API.
-
-### Why Use `dArray_t`?
-
-- ✅ **Type-agnostic** - stores any type (int, float, struct, pointers)
-- ✅ **Automatic growth** - no manual reallocation needed
-- ✅ **Efficient** - doubling growth strategy minimizes reallocations
-- ✅ **Safe** - bounds checking and proper memory management
-- ✅ **Flexible** - insert/remove at any position, use as stack
-- ✅ **Predictable** - explicit capacity control when needed
+**`dArray_t`** is a type-safe dynamic array implementation that automatically grows as needed.
 
 ### Common Use Cases
 
