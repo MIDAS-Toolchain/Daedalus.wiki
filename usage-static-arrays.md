@@ -61,11 +61,11 @@ d_AppendDataToStaticArray(numbers, &value);
 
 // 3. Access elements
 int* first = (int*)d_IndexDataFromStaticArray(numbers, 0);
-printf("First element: %d\n", *first);  // Output: 42
+d_LogInfoF("First element: %d", *first);  // Output: 42
 
 // 4. Check capacity
 size_t free_space = d_GetFreeSpaceInStaticArray(numbers);
-printf("Can add %zu more elements\n", free_space);  // Output: 8
+d_LogInfoF("Can add %zu more elements", free_space);  // Output: 8
 
 // 5. Clean up
 d_DestroyStaticArray(numbers);
@@ -86,11 +86,11 @@ for (int i = 0; i < BUFFER_SIZE; i++) {
 
 // Buffer is now full
 if (d_GetFreeSpaceInStaticArray(ring_buffer) == 0) {
-    printf("Buffer full!\n");
+    d_LogInfo("Buffer full!");
 
     // Pop oldest value
     int* oldest = (int*)d_PopDataFromStaticArray(ring_buffer);
-    printf("Removed: %d\n", *oldest);
+    d_LogInfoF("Removed: %d", *oldest);
 
     // Can now add new value
     int new_val = 50;
@@ -110,7 +110,7 @@ d_DestroyStaticArray(ring_buffer);
 // Create array with fixed capacity
 dStaticArray_t* arr = d_InitStaticArray(20, sizeof(float));
 if (arr == NULL) {
-    fprintf(stderr, "Failed to allocate array\n");
+    d_LogError("Failed to allocate array");
     return -1;
 }
 
@@ -138,7 +138,7 @@ dStaticArray_t* arr = d_InitStaticArray(5, sizeof(int));
 // Append elements
 for (int i = 0; i < 5; i++) {
     if (d_AppendDataToStaticArray(arr, &i) != 0) {
-        printf("Failed to append element %d\n", i);
+        d_LogInfoF("Failed to append element %d", i);
         break;
     }
 }
@@ -146,7 +146,7 @@ for (int i = 0; i < 5; i++) {
 // Try to append when full
 int extra = 100;
 if (d_AppendDataToStaticArray(arr, &extra) != 0) {
-    printf("Array is full! Cannot append.\n");
+    d_LogInfo("Array is full! Cannot append");
 }
 
 d_DestroyStaticArray(arr);
@@ -174,18 +174,21 @@ for (int i = 0; i < 5; i++) {
 }
 
 // Access by index
+dString_t* output = d_InitString();
 for (size_t i = 0; i < arr->count; i++) {
     int* value = (int*)d_IndexDataFromStaticArray(arr, i);
     if (value != NULL) {
-        printf("%d ", *value);  // Output: 0 1 2 3 4
+        d_AppendIntToString(output, *value);
+        d_AppendToString(output, " ", 0);
     }
 }
-printf("\n");
+d_LogInfo(d_PeekString(output));  // Output: 0 1 2 3 4
+d_DestroyString(output);
 
 // Out of bounds access
 int* invalid = (int*)d_IndexDataFromStaticArray(arr, 10);
 if (invalid == NULL) {
-    printf("Index out of bounds\n");
+    d_LogInfo("Index out of bounds");
 }
 
 d_DestroyStaticArray(arr);
@@ -216,11 +219,14 @@ for (int i = 1; i <= 5; i++) {
 }
 
 // Pop values (LIFO)
+dString_t* popped = d_InitString();
 while (stack->count > 0) {
     int* value = (int*)d_PopDataFromStaticArray(stack);
-    printf("%d ", *value);  // Output: 5 4 3 2 1
+    d_AppendIntToString(popped, *value);
+    d_AppendToString(popped, " ", 0);
 }
-printf("\n");
+d_LogInfo(d_PeekString(popped));  // Output: 5 4 3 2 1
+d_DestroyString(popped);
 
 d_DestroyStaticArray(stack);
 ```
@@ -241,14 +247,14 @@ d_DestroyStaticArray(stack);
 ```c
 dStaticArray_t* arr = d_InitStaticArray(10, sizeof(int));
 
-printf("Initial free space: %zu\n", d_GetFreeSpaceInStaticArray(arr));  // 10
+d_LogInfoF("Initial free space: %zu", d_GetFreeSpaceInStaticArray(arr));  // 10
 
 // Add 3 elements
 for (int i = 0; i < 3; i++) {
     d_AppendDataToStaticArray(arr, &i);
 }
 
-printf("Free space: %zu\n", d_GetFreeSpaceInStaticArray(arr));  // 7
+d_LogInfoF("Free space: %zu", d_GetFreeSpaceInStaticArray(arr));  // 7
 
 // Check before appending
 if (d_GetFreeSpaceInStaticArray(arr) > 0) {
@@ -274,11 +280,14 @@ int value = 42;
 d_FillDataInStaticArray(arr, &value, 5);
 
 // Check result
+dString_t* result = d_InitString();
 for (size_t i = 0; i < arr->count; i++) {
     int* v = (int*)d_IndexDataFromStaticArray(arr, i);
-    printf("%d ", *v);  // Output: 42 42 42 42 42
+    d_AppendIntToString(result, *v);
+    d_AppendToString(result, " ", 0);
 }
-printf("\n");
+d_LogInfo(d_PeekString(result));  // Output: 42 42 42 42 42
+d_DestroyString(result);
 
 d_DestroyStaticArray(arr);
 ```
@@ -310,10 +319,13 @@ void* raw_buffer = d_PeekRawMemoryOfStaticArray(arr);
 
 // Direct memory operations (use with caution!)
 int* raw_ints = (int*)raw_buffer;
+dString_t* output = d_InitString();
 for (size_t i = 0; i < arr->count; i++) {
-    printf("%d ", raw_ints[i]);  // Output: 0 1 2 3 4
+    d_AppendIntToString(output, raw_ints[i]);
+    d_AppendToString(output, " ", 0);
 }
-printf("\n");
+d_LogInfo(d_PeekString(output));  // Output: 0 1 2 3 4
+d_DestroyString(output);
 
 d_DestroyStaticArray(arr);
 ```
@@ -343,9 +355,9 @@ for (int i = 0; i < 10; i++) {
 
 // Save to binary file
 if (d_SaveStaticArrayToFile("config.dat", config) == 0) {
-    printf("Configuration saved\n");
+    d_LogInfo("Configuration saved");
 } else {
-    printf("Failed to save\n");
+    d_LogError("Failed to save");
 }
 
 d_DestroyStaticArray(config);
@@ -366,19 +378,22 @@ d_DestroyStaticArray(config);
 dStaticArray_t* loaded = d_LoadStaticArrayFromFile("config.dat");
 
 if (loaded == NULL) {
-    printf("Failed to load configuration\n");
+    d_LogError("Failed to load configuration");
     return -1;
 }
 
-printf("Loaded array: capacity=%zu, count=%zu, element_size=%zu\n",
-       loaded->capacity, loaded->count, loaded->element_size);
+d_LogInfoF("Loaded array: capacity=%zu, count=%zu, element_size=%zu",
+           loaded->capacity, loaded->count, loaded->element_size);
 
 // Verify data
+dString_t* data = d_InitString();
 for (size_t i = 0; i < loaded->count; i++) {
     int* val = (int*)d_IndexDataFromStaticArray(loaded, i);
-    printf("%d ", *val);
+    d_AppendIntToString(data, *val);
+    d_AppendToString(data, " ", 0);
 }
-printf("\n");
+d_LogInfo(d_PeekString(data));
+d_DestroyString(data);
 
 d_DestroyStaticArray(loaded);
 ```
@@ -405,7 +420,7 @@ d_DestroyStaticArray(loaded);
 // Callback function
 void print_element(size_t index, const void* data, size_t size, void* user_data) {
     const int* value = (const int*)data;
-    printf("Element %zu: %d\n", index, *value);
+    d_LogInfoF("Element %zu: %d", index, *value);
 }
 
 dStaticArray_t* arr = d_InitStaticArray(5, sizeof(int));
@@ -454,7 +469,7 @@ for (int i = 0; i < 10; i++) {
 Stats stats = {0, 0};
 d_IterateStaticArray(numbers, calculate_stats, &stats);
 
-printf("Sum: %d, Max: %d\n", stats.sum, stats.max);
+d_LogInfoF("Sum: %d, Max: %d", stats.sum, stats.max);
 // Output: Sum: 103, Max: 22
 
 d_DestroyStaticArray(numbers);
@@ -485,7 +500,7 @@ for (int i = 0; i < 5; i++) {
 }
 
 int* ptr = (int*)d_IndexDataFromStaticArray(ints, 2);
-printf("Value: %d\n", *ptr);  // Output: 30
+d_LogInfoF("Value: %d", *ptr);  // Output: 30
 
 d_DestroyStaticArray(ints);
 ```
@@ -501,7 +516,7 @@ d_AppendDataToStaticArray(floats, &pi);
 d_AppendDataToStaticArray(floats, &e);
 
 float* val = (float*)d_IndexDataFromStaticArray(floats, 0);
-printf("Pi: %.5f\n", *val);  // Output: 3.14159
+d_LogInfoF("Pi: %.5f", *val);  // Output: 3.14159
 
 d_DestroyStaticArray(floats);
 ```
@@ -524,7 +539,7 @@ d_AppendDataToStaticArray(entities, &player);
 d_AppendDataToStaticArray(entities, &enemy);
 
 Entity* e = (Entity*)d_IndexDataFromStaticArray(entities, 0);
-printf("%s at (%.1f, %.1f) with %d HP\n", e->name, e->x, e->y, e->health);
+d_LogInfoF("%s at (%.1f, %.1f) with %d HP", e->name, e->x, e->y, e->health);
 // Output: Player at (0.0, 0.0) with 100 HP
 
 d_DestroyStaticArray(entities);
@@ -557,7 +572,7 @@ d_AppendDataToStaticArray(record_ptrs, &r2);
 // Access
 Record** ptr_to_ptr = (Record**)d_IndexDataFromStaticArray(record_ptrs, 0);
 Record* actual_record = *ptr_to_ptr;
-printf("Record %d: %s\n", actual_record->id, actual_record->data);
+d_LogInfoF("Record %d: %s", actual_record->id, actual_record->data);
 
 // IMPORTANT: Free records before destroying array
 for (size_t i = 0; i < record_ptrs->count; i++) {
@@ -764,13 +779,13 @@ if (d_GetFreeSpaceInStaticArray(arr) >= batch_size) {
         d_AppendDataToStaticArray(arr, &data[i]);
     }
 } else {
-    printf("Insufficient space for batch operation\n");
+    d_LogInfo("Insufficient space for batch operation");
 }
 
 // AVOID: Failing mid-operation
 for (size_t i = 0; i < batch_size; i++) {
     if (d_AppendDataToStaticArray(arr, &data[i]) != 0) {
-        printf("Failed partway through!\n");  // Partial state
+        d_LogInfo("Failed partway through!");  // Partial state
         break;
     }
 }
@@ -832,7 +847,7 @@ for (size_t i = 0; i < entities->capacity; i++) {
 // GOOD: Validate loaded data
 dStaticArray_t* loaded = d_LoadStaticArrayFromFile("data.bin");
 if (loaded == NULL) {
-    printf("Load failed, using defaults\n");
+    d_LogInfo("Load failed, using defaults");
     loaded = d_InitStaticArray(DEFAULT_SIZE, sizeof(Data));
 }
 
