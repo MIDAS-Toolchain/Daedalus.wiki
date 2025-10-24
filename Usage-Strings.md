@@ -24,7 +24,7 @@ int main( int argc, char* argv[] )
 };
 ```
 
-`d_StringInit()` creates and allocates memory for your dynamic string under the `my_string` variable.
-`d_StringDestroy(my_string)` destroys and de-allocates the memory for the string. This is important and necessary to avoid memory leaks.
+- `d_StringInit()` creates and allocates memory for your dynamic string under the `my_string` variable.
+- `d_StringDestroy(my_string)` destroys and de-allocates the memory for the string. This is important and necessary to avoid memory leaks.
 
 2. Appending to Strings
