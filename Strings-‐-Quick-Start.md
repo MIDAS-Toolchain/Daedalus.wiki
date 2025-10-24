@@ -1,4 +1,8 @@
-<iframe title="dstrings" width="560" height="315" src="https://northtube.ca/videos/embed/fCeF4SiUZCpR2VJSvS7ZgQ" style="border: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+**Watch the full walkthrough:** [Daedalus Strings Quick Start on NorthTube](https://northtube.ca/w/fCeF4SiUZCpR2VJSvS7ZgQ)
+
+A complete 8-minute walkthrough of setting up and using Daedalus Strings, hosted on NorthTube.
+
+<img width="1183" height="772" alt="image" src="https://github.com/user-attachments/assets/84aed427-4819-4bcf-8993-f61b76858c18" />
 
 ## Introduction
 
