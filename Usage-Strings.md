@@ -31,10 +31,11 @@ int main( int argc, char* argv[] )
 - `d_StringDestroy(my_string)` destroys and de-allocates the memory for the string. This is important and necessary to avoid memory leaks.
 
 **How to Compile:**
+Follow the [install instructions](https://github.com/McCoy1701/Daedalus?tab=readme-ov-file#installation) for the library, if you haven't already.
 ```sh
 gcc main.c -lDaedalus
 ```
-Follow the README instructions on how to install the library.
+No output is good output - Should create a `./a.out` for you to run. 
 
 2. Append to my_string:
 
