@@ -2,8 +2,6 @@
 
 A complete 8-minute walkthrough of setting up and using Daedalus Strings, hosted on NorthTube.
 
-<img width="1183" height="772" alt="image" src="https://github.com/user-attachments/assets/84aed427-4819-4bcf-8993-f61b76858c18" />
-
 ## Introduction
 
 Working with strings in C can be frustrating. Buffer overflows, manual memory management, tedious concatenation - it's easy to make mistakes and hard to write clean code.
