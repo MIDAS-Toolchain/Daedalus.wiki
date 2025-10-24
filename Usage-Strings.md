@@ -102,7 +102,7 @@ int main( int argc, char* argv[] )
 };
 ```
 
-- `d_StringFormat(my_string, "...", name, age, size, object) is the ergonomic way to format Daedalus strings. The append method as from example 2 would be much harder to read/maintain/extend as it would need many more lines.
+- `d_StringFormat(my_string, "...", name, age, size, object)` is the ergonomic way to format Daedalus strings. The append method as from example 2 would be much harder to read/maintain/extend as it would need many more lines.
 
 **Output**:
 ```sh
