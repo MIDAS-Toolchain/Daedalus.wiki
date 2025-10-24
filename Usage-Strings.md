@@ -1,8 +1,11 @@
 ## Daedalus Strings
 
 **Dynamically Grows** - keep adding to it without worry!
+
 **Memory Safe** - just remember to `d_DestroyString`
+
 **Easy Formatting** - `d_StringFormat`, `d_StringTemplate`
+
 **Pythonic Functions** - `d_StringJoin`, `d_StringSlice`
 
 ## Getting Started
