@@ -1,3 +1,5 @@
+<iframe title="dstrings" width="560" height="315" src="https://northtube.ca/videos/embed/fCeF4SiUZCpR2VJSvS7ZgQ" style="border: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+
 ## Introduction
 
 Working with strings in C can be frustrating. Buffer overflows, manual memory management, tedious concatenation - it's easy to make mistakes and hard to write clean code.
