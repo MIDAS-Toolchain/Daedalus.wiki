@@ -57,7 +57,7 @@ int main( int argc, char* argv[] )
 };
 ```
 
--`d_StringAppend(my_string, message, 0)` adds the char* to the string, 0 indicating the length is automatic, changing it to 1 will only add the first character.
+- `d_StringAppend(my_string, message, 0)` adds the char* to the string, 0 indicating the length is automatic, changing it to 1 will only add the first character.
 - `d_StringClear(my_string)` returns the string to it's original empty state.
 - `d_StringAppendInt(my_string, number)` adds the int to the string.
 - `d_StringAppendFloat(my_string, pi, 6)` adds the float to the string, 6 indicating the decimal places to show
