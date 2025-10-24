@@ -1,8 +1,8 @@
 ## Daedalus Strings
 
-**Dynamically Grows** - keep adding to it!
+**Dynamically Grows** - keep adding to it without worry!
 **Memory Safe** - just remember to `d_DestroyString`
-**Easy Formatting** - `d_StringFormat`, 
+**Easy Formatting** - `d_StringFormat`, `d_StringTemplate`
 **Pythonic Functions** - `d_StringJoin`, `d_StringSlice`
 
 ## Getting Started
@@ -26,6 +26,12 @@ int main( int argc, char* argv[] )
 
 - `d_StringInit()` creates and allocates memory for your dynamic string under the `my_string` variable.
 - `d_StringDestroy(my_string)` destroys and de-allocates the memory for the string. This is important and necessary to avoid memory leaks.
+
+**How to Compile:**
+```sh
+gcc main.c -lDaedalus
+```
+Follow the README instructions on how to install the library.
 
 2. Append to my_string:
 
@@ -51,7 +57,7 @@ int main( int argc, char* argv[] )
     float pi = 3.1415926535897932;
     d_StringAppendFloat(my_string, pi, 6); // can directly add floats
 
-    printf("pi: %s\n", d_StringPeek(my_string));
+    printf("pi: %s\n", d_StringPeek(my_string)); // don't forget to destroy
 
     d_StringDestroy(my_string);
 };
@@ -68,4 +74,43 @@ int main( int argc, char* argv[] )
 message: Hello World!
 number: 42
 pi: 3.141593
+```
+
+3. Format a complex message in my_string:
+
+If you are building a complex string, appending over and over again is tiring; instead use `d_StringFormat`.
+
+```c
+int main( int argc, char* argv[] )
+{
+    dString_t* my_string =  d_StringInit(); // create the string
+
+    char* name = "Gumby";
+    int age = 74;
+    float size = 0.5;
+    char* object = "Eiffel Tower";
+
+    d_StringFormat( // uses familiar printf formatting
+        my_string,
+        "My name is %s, I am %i years old and %f the size of the %s",
+        name, age, size, object
+    );
+
+    printf("%s\n", d_StringPeek(my_string));
+
+    d_StringDestroy(my_string); // don't forget to destroy
+};
+```
+
+- `d_StringFormat(my_string, "...", name, age, size, object) is the ergonomic way to format Daedalus strings. The append method as from example 2 would be much harder to read/maintain/extend as it would need many more lines.
+
+**Output**:
+```sh
+My name is Gumby, I am 74 years old and 0.500000 the size of the Eiffel Tower
+```
+
+4. For Even more complex strings (HTML, for example) - use `d_StringTemplate`:
+
+```c
+
 ```
