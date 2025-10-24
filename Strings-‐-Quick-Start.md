@@ -1,4 +1,22 @@
-## Daedalus Strings
+## Introduction
+
+Working with strings in C can be frustrating. Buffer overflows, manual memory management, tedious concatenation - it's easy to make mistakes and hard to write clean code.
+
+**Daedalus Strings** makes string manipulation in C feel natural and safe. Inspired by Python's string handling, Daedalus provides dynamic strings that grow automatically, support formatting and templates, and handle memory for you (as long as you remember to clean up).
+
+**Perfect for:**
+- CLI tools and output formatting
+- Building HTML, JSON, or XML dynamically
+- Log message construction
+- Learning C without string manipulation headaches
+- Any project where manual buffer management is tedious
+
+**Not ideal for:**
+- Kernel development or embedded systems with strict memory constraints
+- Performance-critical code where every allocation matters
+- Projects that can't use dynamic memory
+
+## Why use Daedalus Strings?
 
 **Dynamically Grows** - keep adding to it without worry!
 
@@ -194,3 +212,9 @@ Hello, World
 World
 Hello, Worl
 ```
+
+---
+
+**Remember:** The most important function is `d_StringDestroy()` - always clean up your strings to avoid memory leaks!
+
+Happy coding! 🎯
