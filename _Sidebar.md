@@ -1,6 +1,6 @@
-## Usage Guides
-### Types
-- [[dStrings|Strings-‐-Quick-Start]]
+## Type Usage
+[[dString_t Quick Start|Strings-‐-Quick-Start]]
+
 - [dArrays](usage-arrays)
 - [dStaticArrays](usage-static-arrays)
 - [dTables](usage-tables)
