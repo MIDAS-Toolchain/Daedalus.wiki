@@ -116,5 +116,81 @@ My name is Gumby, I am 74 years old and 0.500000 the size of the Eiffel Tower
 4. For Even more complex strings (HTML, for example) - use `d_StringTemplate`:
 
 ```c
+int main( int argc, char* argv[] )
+{
+    dString_t* my_string =  d_StringInit(); // create the string
 
+    char* html_template = // Define template with placeholders
+        "<div class='user-card'>\n"
+        "  <h2>{name}</h2>\n"
+        "  <p>Age: {age}</p>\n"
+        "  <p>Location: {location}</p>\n"
+        "</div>";
+
+    // Create parallel arrays of keys and values
+    const char* keys[] = {"name", "age", "location"};
+    const char* values[] = {"Gumby", "74", "Paris, France"};
+    int count = 3;
+
+    d_StringTemplate(my_string, html_template, keys, values, count);
+
+    printf("%s\n", d_StringPeek(my_string));
+
+    d_StringDestroy(my_string); // don't forget to destroy
+};
+```
+
+- `d_StringTemplate(my_string, html_template, keys, values, count)` replaces all the {key} placeholders with their corresponding value.
+
+5. Slice the string, like in Python:
+
+When you need to extract portions of a string, use `d_StringSlice` which supports Python-style indexing including negative indices.
+```c
+int main( int argc, char* argv[] )
+{
+    dString_t* my_string = d_StringInit();
+    
+    char* text = "Hello, World!";
+    
+    // Get first 5 characters
+    d_StringSlice(my_string, text, 0, 5);
+    printf("%s\n", d_StringPeek(my_string)); // "Hello"
+    d_StringClear(my_string);
+    
+    // Get everything - pass strlen or large number
+    d_StringSlice(my_string, text, 0, strlen(text));
+    printf("%s\n", d_StringPeek(my_string)); // "Hello, World!"
+    d_StringClear(my_string);
+    
+    // Exclude last character (like Python's [:-1])
+    d_StringSlice(my_string, text, 0, -1);
+    printf("%s\n", d_StringPeek(my_string)); // "Hello, World"
+    d_StringClear(my_string);
+    
+    // Get last 6 characters, excluding the very last
+    d_StringSlice(my_string, text, -6, -1);
+    printf("%s\n", d_StringPeek(my_string)); // "World"
+    d_StringClear(my_string);
+    
+    // Exclude last 2 characters
+    d_StringSlice(my_string, text, 0, -2);
+    printf("%s\n", d_StringPeek(my_string)); // "Hello, Worl"
+    
+    d_StringDestroy(my_string);
+}
+```
+
+- `d_StringSlice(my_string, text, start, end)` extracts a substring from `text` starting at index `start` up to (but not including) index `end`
+- **Negative indices** count from the end: `-1` is the last character position, `-2` is second-to-last, etc.
+- **Python semantics:** `end = -1` means "up to but not including the last character" (excludes `!` in "Hello, World!")
+- To slice to the end: use `strlen(text)` or a large number like `9999`
+- Indices are automatically clamped to valid ranges, so out-of-bounds values won't crash
+
+**Output:**
+```
+Hello
+Hello, World!
+Hello, World
+World
+Hello, Worl
 ```
