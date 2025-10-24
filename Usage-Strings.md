@@ -10,7 +10,7 @@
 
 ## Getting Started
 
-1. Setup your Dynamic String in main.c:
+1. Set up your Dynamic String in main.c:
 
 ```c
 #include <stdio.h>
