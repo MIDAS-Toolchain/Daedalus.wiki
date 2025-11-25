@@ -35,19 +35,20 @@ Great for descriptions and dialogue.
 
 ### Tables
 
-Tables group related data using the `@name { }` syntax:
+Tables group related data using the `@name { }` syntax. Each `@` defines a top-level entry:
 
 ```duf
-@player {
-    name: "Hero"
-    level: 5
-    health: 100
-}
-
-@enemy {
-    name: "Daemon"
+# File: enemies.duf
+@daemon {
     hp: 500
     damage: 25
+    boss: false
+}
+
+@didact {
+    hp: 1000
+    damage: 50
+    boss: true
 }
 ```
 
@@ -73,24 +74,26 @@ Arrays hold ordered lists of values using `[ ]`:
 Tables can contain other tables and arrays:
 
 ```duf
-@enemy {
-    name: "Didact"
+# File: enemies.duf
+@glitch_hound {
+    id: 999
+    name: "Glitch Hound"
 
     # Nested table
     stats: {
-        str: 15
-        dex: 12
-        int: 18
+        str: 12
+        dex: 18
+        int: 8
     }
 
     # Array of strings
-    abilities: ["teleport", "shield", "beam"]
+    abilities: ["bite", "data_corruption", "phase_shift"]
 
-    # Array of tables
-    phases: [
-        { threshold: 75, pattern: "aggressive" },
-        { threshold: 25, pattern: "defensive" }
-    ]
+    # Nested array of tables
+    spawn_conditions: {
+        min_level: 10
+        zones: ["corrupted_sector", "data_vaults", "lost_archives"]
+    }
 }
 ```
 
@@ -117,22 +120,27 @@ if (err != NULL) {
 The core API is simple: get a node, check if it's NULL, then access its fields.
 
 ```c
-// Get a table from root
-dDUFValue_t* player = d_DUFGetObjectItem(root, "player");
-if (player == NULL) {
+// Load enemies.duf
+dDUFValue_t* root = NULL;
+d_DUFParseFile("enemies.duf", &root);
+
+// Get the daemon enemy
+dDUFValue_t* daemon = d_DUFGetObjectItem(root, "daemon");
+if (daemon == NULL) {
     // Key doesn't exist
     return;
 }
 
-// Get a field from the table
-dDUFValue_t* name = d_DUFGetObjectItem(player, "name");
-if (name != NULL) {
-    printf("Name: %s\n", name->value_string);
+// Get daemon's HP
+dDUFValue_t* hp = d_DUFGetObjectItem(daemon, "hp");
+if (hp != NULL) {
+    printf("Daemon HP: %lld\n", (long long)hp->value_int);
 }
 
-dDUFValue_t* level = d_DUFGetObjectItem(player, "level");
-if (level != NULL) {
-    printf("Level: %lld\n", (long long)level->value_int);
+// Get daemon's boss status
+dDUFValue_t* boss = d_DUFGetObjectItem(daemon, "boss");
+if (boss != NULL) {
+    printf("Is boss: %s\n", boss->value_int ? "true" : "false");
 }
 ```
 
@@ -151,7 +159,10 @@ Each `dDUFValue_t` node has these fields you can access directly:
 Arrays use a linked list structure. Iterate through children:
 
 ```c
-dDUFValue_t* abilities = d_DUFGetObjectItem(enemy, "abilities");
+// Get glitch_hound's abilities
+dDUFValue_t* hound = d_DUFGetObjectItem(root, "glitch_hound");
+dDUFValue_t* abilities = d_DUFGetObjectItem(hound, "abilities");
+
 if (abilities != NULL && abilities->type == D_DUF_ARRAY) {
     dDUFValue_t* item = abilities->child;
     while (item != NULL) {
@@ -166,12 +177,19 @@ if (abilities != NULL && abilities->type == D_DUF_ARRAY) {
 Tables work the same way - iterate through children and check the `string` field for keys:
 
 ```c
-dDUFValue_t* stats = d_DUFGetObjectItem(enemy, "stats");
-if (stats != NULL && stats->type == D_DUF_TABLE) {
-    dDUFValue_t* field = stats->child;
-    while (field != NULL) {
-        printf("%s: %lld\n", field->string, (long long)field->value_int);
-        field = field->next;
+// Iterate through all enemies in the file
+if (root != NULL && root->type == D_DUF_TABLE) {
+    dDUFValue_t* enemy = root->child;
+    while (enemy != NULL) {
+        printf("Enemy: %s\n", enemy->string);  // enemy->string is the key (daemon, didact, etc)
+
+        // Get HP for this enemy
+        dDUFValue_t* hp = d_DUFGetObjectItem(enemy, "hp");
+        if (hp != NULL) {
+            printf("  HP: %lld\n", (long long)hp->value_int);
+        }
+
+        enemy = enemy->next;
     }
 }
 ```
@@ -181,12 +199,14 @@ if (stats != NULL && stats->type == D_DUF_TABLE) {
 Always check types before accessing fields:
 
 ```c
-dDUFValue_t* hp = d_DUFGetObjectItem(enemy, "hp");
-if (hp != NULL) {
-    if (hp->type == D_DUF_INT) {
-        printf("HP: %lld\n", (long long)hp->value_int);
-    } else if (hp->type == D_DUF_FLOAT) {
-        printf("HP: %.2f\n", hp->value_double);
+dDUFValue_t* didact = d_DUFGetObjectItem(root, "didact");
+dDUFValue_t* damage = d_DUFGetObjectItem(didact, "damage");
+
+if (damage != NULL) {
+    if (damage->type == D_DUF_INT) {
+        printf("Damage: %lld\n", (long long)damage->value_int);
+    } else if (damage->type == D_DUF_FLOAT) {
+        printf("Damage: %.2f\n", damage->value_double);
     }
 }
 ```
@@ -234,11 +254,12 @@ d_DUFFree(player);
 DUF supports hash-style comments:
 
 ```duf
-# Single-line comment
+# File: enemies.duf
+# This file defines all enemy types in the game
 
-@enemy {
-    name: "Daemon"  # Inline comments work too
-    hp: 500
+@daemon {
+    hp: 500  # Health points
+    damage: 25
 }
 ```
 
